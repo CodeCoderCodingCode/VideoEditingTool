@@ -1,0 +1,31 @@
+﻿Directory Structure Improvement Plan
+===================================
+
+1. Transition to a `src/`-based layout:
+   - Move all Python packages under `src/dreammachine/` (e.g., `gui.py` -> `src/dreammachine/gui.py`, `core/engine.py` -> `src/dreammachine/core/engine.py`).
+   - Add `src/dreammachine/__init__.py` to establish an installable package and enable editable installs (`pip install -e .`).
+   - Update import paths accordingly (e.g., `from dreammachine.gui import VideoConverterGUI`).
+
+2. Modularize feature areas:
+   - `src/dreammachine/ui/` for tkinter widgets (split `gui.py` into smaller modules: `layout.py`, `sections/*.py`, `theme.py`).
+   - `src/dreammachine/processing/` for filter/engine helpers (`filters.py`, `core/engine.py`, utils related to media processing).
+   - `src/dreammachine/services/` for batch/export/audio helpers and future background workers.
+
+3. Assets & configuration:
+   - Keep `assets/` at the project root; create subfolders (`assets/backgrounds/`, `assets/icons/`, `assets/presets/`).
+   - Add `config/` for JSON/YAML defaults (themes, key bindings, presets) to avoid hardcoded tables inside code.
+
+4. Tests & tooling:
+   - Add `tests/` mirroring the `src/` structure (`tests/ui/`, `tests/processing/`).
+   - Introduce `pyproject.toml` with project metadata, dependencies, and optional extras (`[project.optional-dependencies]` for torch extras).
+   - Add `scripts/` for CLI utilities (e.g., batch conversion, diagnostics) separated from GUI entry points.
+
+5. Documentation & project management:
+   - Create `docs/` for user/developer guides (include current README, roadmap, findings, next steps as subpages).
+   - Move planning artifacts (`roadmap.txt`, `NEXT_STEPS.txt`, `findings_checks.txt`) under `docs/planning/`.
+   - Keep `repoPlan.txt` at root and refresh after major structural updates.
+
+Implementation notes:
+- Start by creating the `src/` tree and updating imports; run the GUI from the new entry point to validate relative asset resolution.
+- Update `utils.get_app_data_dir` usages to reflect the new package structure if needed.
+- Add a root-level `setup.cfg` or extend `pyproject.toml` for linting/formatting configuration once the layout stabilizes.

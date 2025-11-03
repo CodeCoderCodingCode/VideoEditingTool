@@ -1,0 +1,31 @@
+Roadmap
+=======
+
+Phase 1 – UX & Export Polish (Weeks 1-2)
+- Add Project "Session Notes" tab with persistence in project JSON/autosave.
+- Implement collapsible control groups and shortcuts for toggling sidebar sections.
+- Extend export dialog: WebM (VP9), MKV (H.264/H.265), ProRes; expose CRF/bitrate fields and remember per-format presets.
+- Wire theme background PNG loader with fallback UI for user-provided images.
+- Ship documentation for optional pip installs and installation snippets.
+
+Phase 2 – Preview & Theming Enhancements (Weeks 3-4)
+- Animate theme palettes (opt-in) and provide gradient presets.
+- Adaptive preview FPS: monitor frame render time and auto adjust slider for smooth playback.
+- Introduce text overlay / heads-up display for current keyframe info during playback.
+- Finish sidebar ergonomics: quick filter search, collapse-all button, keyboard navigation hints.
+
+Phase 3 – Intelligence & Automation (Weeks 5-7)
+- ROI automation upgrades using torchvision segmentation / detection models; allow smart suggestions.
+- Keyframe timeline editor (draggable markers, per-parameter curves, easing UI).
+- Export presets manager (save/load named presets, integrate with batch queue).
+- Batch UX upgrades (per-file progress, pause/resume/skip, batch ETA breakdown).
+
+Phase 4 – Advanced Processing (Weeks 8-10)
+- Integrate ESRGAN/Real-ESRGAN upscaling pass and torch-based denoising (KPN / VBM4D).
+- Add ControlNet/diffusers-powered stylization filters with optional download prompts.
+- GPU-accelerated numpy pipeline (cupy) toggles for heavy filters when CUDA available.
+
+Ongoing
+- Maintain autosave robustness and crash recovery testing.
+- Gather user feedback on theme/background customisation and adjust defaults.
+- Track performance metrics (py-spy / cProfile) for bottlenecks introduced by new features.

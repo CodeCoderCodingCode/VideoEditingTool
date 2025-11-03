@@ -1,0 +1,69 @@
+Next Steps and Feature Ideas
+
+FIX fix fix all!!
+
+Recently Shipped
+- Keyframe-driven exports now carry filter/ROI changes into renders.
+- Preview layout refreshed (FPS labels, scale header) and left pane resizable.
+- Torch backend gained a Zoom filter; export prompt now requests a base name.
+- Project workflow improved with New/Clear actions and a Recents tab.
+
+Immediate Focus
+- Add a lightweight "Session Notes" text panel (probably as another Project tab).
+- Provide collapsible/expandable control groups (e.g., hide ROI/Batch panels) on the sidebar.
+- Expand export presets (FFmpeg WebM/MKV/ProRes + custom bitrate/CRF inputs).
+- Support theme background PNGs and user-provided images per theme.
+- Prototype animated/gradient themes (ensure impact on idle CPU is low).
+- Document optional pip installs (torchvision, torchaudio, diffusers, onnxruntime, opencv-contrib-python).
+- Investigate GPU/CUDA accelerated filter paths (cupy, cv2.cuda fallbacks).
+
+Research Notes
+- See findings_checks.txt for feasibility summaries (text panel, export formats, themes, pip extras, PyTorch add-ons).
+
+Roadmap Snapshot
+- See roadmap.txt for a sequenced delivery plan.
+
+1) Batch UX
+- Show per-file progress alongside overall percent
+- Pause/Resume/Skip controls during batch
+- Batch ETA detail (per-file ETA + overall ETA)
+
+2) ROI Enhancements
+- Keyframe editor for complex shapes (per-point editing)
+- Mask blur/feather preview overlay improvements
+- ROI preset manager (save/load ROI configurations)
+
+3) Keyframes
+- Timeline with draggable keyframe markers
+- Per-parameter keyframe editing and easing curves
+
+4) LUT and Color Tools
+- 3D LUT (.cube) loader with trilinear interpolation
+- Curves (RGB, Luma) and film-like response profiles
+
+5) Models (Torch)
+- Fast Style Transfer models gallery with auto-download
+- ESRGAN / Real-ESRGAN upscaling post-pass options
+
+6) Motion-based Effects
+- Optional RAFT/RIFE integration (download + caching)
+- Motion-compensated temporal denoise
+
+7) Export Options
+- Codec picker (mp4v/avc1/libx264/libx265) and quality controls (CRF/bitrate)
+- PNG bit depth (8/16-bit) and optional compression level
+- Audio track mixing (music file + envelope/keyframes)
+
+8) Performance
+- Adaptive preview FPS based on render time
+- Cache resized ROI masks per resolution to avoid per-frame resizes
+- Reuse RGB/BGR buffers to limit numpy copies
+
+9) Usability
+- Crash-safe autosave of UI state (done; keep monitoring)
+- In-UI keyframe editor with per-param editing and reordering
+- Tooltips/help popovers for complex controls
+
+Dependencies
+- Existing: imageio, imageio-ffmpeg, opencv-python, Pillow, torch, scikit-image, numpy
+- Candidates: torchvision, torchaudio, diffusers, onnxruntime, opencv-contrib-python, cupy (see findings_checks.txt)

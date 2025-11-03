@@ -1,0 +1,49 @@
+Feasibility Findings and Recommendations
+======================================
+
+Optional pip installs
+---------------------
+- torchvision / torchaudio: unlock pretrained detection, segmentation, and audio models used by the Torch engine. Install via `pip install torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu121` (align with current torch build).
+- diffusers + transformers: future path for stylization or generative backgrounds. Adds weight (~1GB) but integrates with DreamStudio-style pipelines.
+- onnxruntime-gpu: enables running lightweight ONNX models (face enhancement, segmentation) without full torch dependency.
+- opencv-contrib-python: grants access to extra OpenCV features (xphoto, tracking) for additional filters.
+- cupy-cuda11x (optional): GPU-accelerated numpy replacement for heavy per-frame math.
+
+Text panel concept
+------------------
+- Add a third tab inside the Project notebook labelled "Notes" containing a `tk.Text` widget with scrollbar.
+- Persist the text to a sidecar file in the project JSON (`notes` field) and autosave alongside autosave_project.
+- Provide quick actions: copy to clipboard, clear, insert timestamps.
+
+Expandable / minimizable panels
+-------------------------------
+- With the new `ttk.Panedwindow`, we can add per-section collapse buttons that toggle frame visibility (`frame.pack_forget()` / `.pack()`), or rework control groups into an accordion (`ttk.Notebook` with icons) to reduce vertical clutter.
+- A small chevron button in each `LabelFrame` header could fold the body into a compact state.
+
+Additional export formats
+-------------------------
+- MP4/H.264 covers most use cases; we can expose WebM (libvpx-vp9), MKV, and Apple ProRes when FFmpeg is available.
+- UI change: add a "Custom" option that opens bitrate/CRF selectors and container dropdown.
+- For still exports, add JPEG/WEBP sequences via imageio, respecting quality slider.
+
+Theme background images
+-----------------------
+- Check for `themes/theme_<name>_background.png/.jpeg`; if present, load via PIL, keep as `PhotoImage`, and place in a `Canvas` behind the root with `place(relwidth=1, relheight=1)`.
+- Fall back to solid colors when file missing. Expose a command in Theme tab to pick a custom background and store path in settings.
+
+Animated themes
+---------------
+- Implement as a small scheduler (`self.root.after(33, ...)`) that lerps between color palettes.
+- Keep animation optional to avoid distracting users; throttle to ~30 FPS and reuse the same recolor routine already in `apply_theme`.
+- Offer presets: breathing gradient, subtle hue shift, or noise overlay using PIL generated images.
+
+PyTorch expansions
+------------------
+- Add torchvision ops (instance segmentation, keypoint detection) for ROI automation beyond faces.
+- Integrate `torchmetrics` for benchmarking and `accelerate` for multi-device dispatch if workstation class hardware is expected.
+- Provide hooks to load community models (ControlNet, LoRA) via diffusers for advanced filters.
+
+Export automation / pipeline ideas
+----------------------------------
+- Provide CLI entry point (`python main.py --batch project.json`) once presets stabilize.
+- Save export presets (format, codec, base name template) alongside project for repeatable runs.

@@ -1,0 +1,25 @@
+import tkinter as tk
+from PIL import Image, ImageTk
+
+root = tk.Tk()
+root.title("Bild-Hintergrund")
+
+# Fenstergröße
+root.geometry("800x600")
+
+# Bild laden
+bg_image = Image.open("dein_bild.jpg")
+bg_photo = ImageTk.PhotoImage(bg_image)
+
+# Label mit Bild als Hintergrund
+background_label = tk.Label(root, image=bg_photo)
+background_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+# Rest oben drauf
+label = tk.Label(root, text="Hallo, Timon!", font=("Arial", 24), bg="#ffffff80")
+label.pack(pady=40)
+
+button = tk.Button(root, text="Klick mich", font=("Arial", 18))
+button.pack(pady=10)
+
+root.mainloop()
