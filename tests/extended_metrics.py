@@ -16,8 +16,8 @@ with tempfile.TemporaryDirectory() as directory:
     visible=[score(a,b)['iou'] for a,b in zip(predictions,truth) if np.any(b)]
     absent=[i for i,b in enumerate(truth) if not np.any(b)]
     result={'case':kind,'hard':hard,'method':method,'visible_iou':float(np.mean(visible)),
-      'absent_frames':absent,'false_mask_frames_on_absent':sum(np.any(predictions[i]) for i in absent),
-      'false_pixels_on_absent':sum(np.count_nonzero(predictions[i]) for i in absent)}
+      'absent_frames':absent,'false_mask_frames_on_absent':sum(bool(np.any(predictions[i])) for i in absent),
+      'false_pixels_on_absent':sum(int(np.count_nonzero(predictions[i])) for i in absent)}
     if kind=='eye':
      coverage={key:[] for key in ['sclera','iris','pupil']};leakage=[]
      for i,(mask,gt) in enumerate(zip(predictions,truth)):
