@@ -1,0 +1,64 @@
+[
+  {
+    "name": "cheetah",
+    "start_seconds": 40,
+    "frames": 16,
+    "box": [
+      52,
+      92,
+      599,
+      343
+    ],
+    "positive": [
+      [
+        240,
+        170,
+        6,
+        true
+      ],
+      [
+        490,
+        202,
+        3,
+        true
+      ]
+    ],
+    "negative": [
+      [
+        20,
+        20,
+        6,
+        false
+      ]
+    ],
+    "credit": "HAV0Xunderscore \u00b7 CC0 \u00b7 source slowed to 23% real time"
+  },
+  {
+    "name": "horses",
+    "start_seconds": 50,
+    "frames": 16,
+    "box": [
+      137,
+      76,
+      241,
+      189
+    ],
+    "positive": [
+      [
+        190,
+        124,
+        3,
+        true
+      ]
+    ],
+    "negative": [
+      [
+        120,
+        120,
+        4,
+        false
+      ]
+    ],
+    "credit": "Field of Dreams \u00b7 CC BY 3.0 \u00b7 resized/overlaid QA frames"
+  }
+]

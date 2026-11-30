@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+exports/
+*_rgba/
+*.avi
+*.mp4
+*.mov
+*.webm
+tests/holdout/

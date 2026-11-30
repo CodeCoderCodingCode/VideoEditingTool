@@ -1,0 +1,12 @@
+{
+  "entry": "python main.py \u2192 real Tk widgets/event loop",
+  "evidence": [
+    "Load Video button decoded fixture",
+    "Real canvas box/refine/keyframe at source frame 4 includes sclera/iris/pupil",
+    "Track button completed; empty occlusion key and explicit recovery retained",
+    "Project save/load roundtrip preserved masks and invalidated derived cache",
+    "Existing Convert Video button produced 18 verified RGBA PNGs plus tracking.json"
+  ],
+  "errors": [],
+  "result": "pass"
+}

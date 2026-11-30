@@ -1,0 +1,1422 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "scope": "Synthetic geometry only, 180x120, 18 frames, lossless FFV1. Not human-annotated real footage. No general accuracy improvement claim. Assisted scores include one extra oracle manual correction; not a fair automatic baseline comparison.",
+  "results": [
+    {
+      "case": "object",
+      "hard": false,
+      "automatic": {
+        "seconds": 0.32762945399736054,
+        "loss_frames": [],
+        "mean_iou": 0.9930427665234295,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.0007189541938714683,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.2655302729981486,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [],
+        "mean_iou": 0.9934520155514631,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.0006753812194801867,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "object",
+      "hard": true,
+      "automatic": {
+        "seconds": 0.14134268800262362,
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "mean_iou": 0.6082463679148762,
+        "boundary_f2px": 0.6111111111111112,
+        "error_change_per_pixel": 0.008872549049556255,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.19753623800352216,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "mean_iou": 0.9395334561080418,
+        "boundary_f2px": 0.9444444444444444,
+        "error_change_per_pixel": 0.006372549571096897,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.992633517495396,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "bodypart",
+      "hard": false,
+      "automatic": {
+        "seconds": 0.34391888801474124,
+        "loss_frames": [],
+        "mean_iou": 0.9978981206726014,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.00026960784452967346,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.28230458399048075,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [],
+        "mean_iou": 0.9980217606330366,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.0002532679645810276,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "bodypart",
+      "hard": true,
+      "automatic": {
+        "seconds": 0.17481559098814614,
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "mean_iou": 0.6102456313880646,
+        "boundary_f2px": 0.6111111111111112,
+        "error_change_per_pixel": 0.015389434061944485,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.21379997799522243,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "mean_iou": 0.9429607649192219,
+        "boundary_f2px": 0.9444444444444444,
+        "error_change_per_pixel": 0.007513616234064102,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9977744807121661,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "eye",
+      "hard": false,
+      "automatic": {
+        "seconds": 0.2024024650163483,
+        "loss_frames": [],
+        "mean_iou": 1.0,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.0,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.2624057549983263,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [],
+        "mean_iou": 1.0,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.0,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "eye",
+      "hard": true,
+      "automatic": {
+        "seconds": 0.14737355898250826,
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "mean_iou": 0.6111111111111112,
+        "boundary_f2px": 0.6111111111111112,
+        "error_change_per_pixel": 0.004256535787135363,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.17607565398793668,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "mean_iou": 0.9444444444444444,
+        "boundary_f2px": 0.9444444444444444,
+        "error_change_per_pixel": 0.005245097912847996,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "animal",
+      "hard": false,
+      "automatic": {
+        "seconds": 0.29468701902078465,
+        "loss_frames": [],
+        "mean_iou": 0.9973064864331391,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.000424836587626487,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9944649446494465,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963122311001844,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9962848297213622,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9927228623408126,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975757575757576,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963414634146341,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975535168195718,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975757575757576,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9993986770895971,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9957907396271798,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9988073941562313,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9981960312687913,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9987973541791942,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9988073941562313,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9987966305655837,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9964454976303317,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9976456739258387,
+            "boundary_f2px": 1.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.26210645301034674,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [],
+        "mean_iou": 0.9973733000898507,
+        "boundary_f2px": 1.0,
+        "error_change_per_pixel": 0.00041394331492483616,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9944649446494465,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963122311001844,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9962848297213622,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9927228623408126,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975757575757576,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963414634146341,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975535168195718,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975757575757576,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9993986770895971,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9957907396271798,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9988073941562313,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9981960312687913,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9988073941562313,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9987966305655837,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9964454976303317,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9976456739258387,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "animal",
+      "hard": true,
+      "automatic": {
+        "seconds": 0.15955817402573302,
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "mean_iou": 0.6095142003123205,
+        "boundary_f2px": 0.6111111111111112,
+        "error_change_per_pixel": 0.018494009971618652,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9944649446494465,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963122311001844,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9962848297213622,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9927228623408126,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975757575757576,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963414634146341,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975535168195718,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          }
+        ]
+      },
+      "assisted": {
+        "seconds": 0.2065831329964567,
+        "manual_correction_frames": [
+          12
+        ],
+        "loss_frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "mean_iou": 0.9422859351760303,
+        "boundary_f2px": 0.9444444444444444,
+        "error_change_per_pixel": 0.009460783563554287,
+        "per_frame": [
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9944649446494465,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963122311001844,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9962848297213622,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9927228623408126,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975757575757576,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9963414634146341,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9975535168195718,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.0,
+            "boundary_f2px": 0.0
+          },
+          {
+            "iou": 1.0,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9981960312687913,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9988073941562313,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9987966305655837,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9964454976303317,
+            "boundary_f2px": 1.0
+          },
+          {
+            "iou": 0.9976456739258387,
+            "boundary_f2px": 1.0
+          }
+        ]
+      }
+    }
+  ]
+}
