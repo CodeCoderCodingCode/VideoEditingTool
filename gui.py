@@ -42,6 +42,7 @@ from utils import (
     open_path,
 )
 from core.engine import get_engine
+from core.cutout import CutoutSession, export_rgba
 
 from app.diagnostics import system_summary
 # thread-safe queue keys
@@ -173,6 +174,8 @@ class VideoConverterGUI:
 
         # State
         self.video_path = None
+        self.cutout_session = None
+        self.cutout_editor = None
         self.overlays = []          # list of overlay file paths (png)
         self.templates = []         # list of style-transfer template files (jpg/png)
         self.selected_style = tk.StringVar(value=AVAILABLE_STYLES[0] if AVAILABLE_STYLES else "")
@@ -678,7 +681,7 @@ class VideoConverterGUI:
         ttk.Label(roi_frame, text="Mode:", style="Custom.TLabel").grid(row=0, column=0, sticky="w")
         self.roi_mode_combo = ttk.Combobox(
             roi_frame,
-            values=["None","Mask","Rectangle","Polyline","VideoMask","ColorKey","AutoFace","AutoPerson"],
+            values=["None","Mask","Rectangle","Polyline","VideoMask","ColorKey","AutoFace","AutoPerson","SmartCutout"],
             textvariable=self.roi_mode,
             state="readonly",
             width=14,
@@ -745,6 +748,9 @@ class VideoConverterGUI:
         self.roi_overlay_scale = tk.Scale(overlay_frame, from_=0, to=100, orient="horizontal", resolution=5, showvalue=False, length=120, command=lambda _=None: self._on_roi_overlay_change())
         self.roi_overlay_scale.pack(side="left", padx=(4,0))
         self.roi_overlay_scale.set(int(round(self.roi_preview_opacity.get()*100)))
+
+        self.cutout_button = ttk.Button(roi_frame, text="Smart cutout / Tracking…", command=self.open_cutout_editor, style="Custom.TButton")
+        self.cutout_button.grid(row=12, column=0, columnspan=2, sticky="w", pady=(8,0))
 
         # Batch queue controls
         _, batch_frame = self._create_section(left, "Batch Queue")
@@ -878,7 +884,7 @@ class VideoConverterGUI:
         # Export format selector
         ttk.Label(action_frame, text="Format:", style="Custom.TLabel").grid(row=5, column=0, sticky="w", pady=(6,0))
         self.export_format = tk.StringVar(value=self.settings.get("export_format", "MP4 (H.264)"))
-        self.format_combo = ttk.Combobox(action_frame, values=["MP4 (H.264)","AVI (MJPG)","PNG Frames","GIF"], textvariable=self.export_format, state="readonly", width=18, style="Custom.TCombobox")
+        self.format_combo = ttk.Combobox(action_frame, values=["MP4 (H.264)","AVI (MJPG)","PNG Frames","GIF","Transparent PNG (original)"], textvariable=self.export_format, state="readonly", width=18, style="Custom.TCombobox")
         self.format_combo.grid(row=5, column=1, sticky="w", padx=(8,0), pady=(6,0))
         ttk.Label(action_frame, text="Base name:", style="Custom.TLabel").grid(row=6, column=0, sticky="w", pady=(6,0))
         self.export_name_entry = ttk.Entry(action_frame, textvariable=self.export_basename, width=18)
@@ -1515,6 +1521,12 @@ class VideoConverterGUI:
             while True:
                 item = self.ui_queue.get_nowait()
                 if isinstance(item, dict):
+                    if item.get("cutout_export_done"):
+                        self._cutout_export_busy = False
+                        self.convert_btn.configure(state="normal")
+                        self.stop_btn.configure(state="disabled")
+                        self.output_path = item.get("output")
+                        self.open_file_btn.configure(state="normal" if self.output_path else "disabled")
                     if _PROGRESS in item:
                         val = item[_PROGRESS]
                         try:
@@ -1655,6 +1667,14 @@ class VideoConverterGUI:
         self._load_video_path(path)
 
     def _load_video_path(self, path):
+        if getattr(self, "_cutout_export_busy", False):
+            messagebox.showinfo("Export running", "Stop or finish the current export before replacing the source.")
+            return
+        if getattr(self, 'cutout_session', None):
+            self.cutout_session.close()
+            self.cutout_session = None
+            if self.roi_mode.get() == 'SmartCutout':
+                self.roi_mode.set('None')
         try:
             self.video_path = path
             try:
@@ -2638,6 +2658,9 @@ class VideoConverterGUI:
     def start_conversion_thread(self):
         if not self.video_path:
             messagebox.showerror("Error", "No video loaded.")
+            return
+        if self.export_format.get() == "Transparent PNG (original)":
+            self.start_cutout_export()
             return
         style = self.selected_style.get()
         if face_overlay_requires_overlay(style) and len(self.overlays) == 0:
@@ -4317,6 +4340,53 @@ class VideoConverterGUI:
                 pass
         except Exception:
             pass
+    def open_cutout_editor(self):
+        if getattr(self, "_cutout_export_busy", False):
+            messagebox.showinfo("Export running", "Stop or finish the current export before editing selections.")
+            return
+        if not self.video_path:
+            messagebox.showinfo('Smart cutout', 'Load a video first.')
+            return
+        if self.stop_preview:
+            self.toggle_preview()
+        if self.cutout_editor and self.cutout_editor.window.winfo_exists():
+            self.cutout_editor.window.lift()
+            return
+        try:
+            if self.cutout_session is None:
+                self.cutout_session = CutoutSession(self.video_path)
+            from cutout_ui import CutoutEditor
+            self.cutout_editor = CutoutEditor(self, self.cutout_session)
+        except Exception as exc:
+            messagebox.showerror('Smart cutout', str(exc))
+
+    def start_cutout_export(self):
+        session = self.cutout_session
+        if session is None or len(session.status) != session.count:
+            messagebox.showinfo('Transparent export', 'Open Smart cutout, save selection keyframes, then Track clip first.')
+            return
+        basename = re.sub(r'[^A-Za-z0-9_-]+', '_', self.export_basename.get().strip()) or 'cutout'
+        directory = self.output_dir or os.path.dirname(self.video_path)
+        destination = self._auto_version_path(os.path.join(directory, basename + '_rgba'), is_dir=True)
+        options = dict(start=int(self.scrub_var.get()) if self.start_from_scrub.get() else 0,
+                       reverse=bool(self.reverse_enabled.get()), mirror=bool(self.mirror_enabled.get()),
+                       flip=bool(self.flip_enabled.get()), rotate=bool(self.rotate_enabled.get()))
+        if not 0 <= options['start'] < session.count:
+            messagebox.showerror('Transparent export', 'Start frame is outside the clip.')
+            return
+        self._stop_requested = False
+        self._cutout_export_busy = True
+        self.convert_btn.configure(state='disabled'); self.stop_btn.configure(state='normal')
+        def worker():
+            try:
+                output = export_rgba(session, destination, **options,
+                    cancelled=lambda: self._stop_requested,
+                    progress=lambda a,b: self.ui_queue.put({_PROGRESS: a/b*100, _STATUS: f'Transparent frame {a}/{b}'}))
+                self.ui_queue.put({'cutout_export_done': True, 'output': output, _STATUS: f'Saved transparent original pixels: {output}'})
+            except Exception as exc:
+                self.ui_queue.put({'cutout_export_done': True, _STATUS: f'Transparent export incomplete: {exc}'})
+        threading.Thread(target=worker, daemon=True).start()
+
     def load_roi_mask(self):
         path = filedialog.askopenfilename(title="Select ROI Mask (PNG grayscale)", filetypes=[("PNG","*.png"),("All files","*.*")])
         if not path:
@@ -4667,6 +4737,21 @@ class VideoConverterGUI:
         except Exception:
             return None
         h, w = frame_bgr.shape[:2]
+        source_mode = (roi_override or {}).get('mode', self.roi_mode.get())
+        if str(source_mode).lower() == 'smartcutout':
+            if self.cutout_session is None:
+                return _np.zeros((h, w), dtype=_np.float32)
+            try:
+                m = self.cutout_session.mask(int(frame_index))
+                if self.mirror_enabled.get():
+                    m = cv2.flip(m, 1)
+                if self.flip_enabled.get():
+                    m = cv2.flip(m, 0)
+                if self.rotate_enabled.get():
+                    m = cv2.rotate(m, cv2.ROTATE_90_CLOCKWISE)
+                return cv2.resize(m, (w, h), interpolation=cv2.INTER_NEAREST).astype(_np.float32) / 255.
+            except (ValueError, TypeError):
+                return _np.zeros((h, w), dtype=_np.float32)
         data = roi_override if isinstance(roi_override, dict) else None
         mode_source = data.get("mode") if data and data.get("mode") is not None else (self.roi_mode.get() or "None")
         mode = str(mode_source or "None").lower()
@@ -4966,6 +5051,9 @@ class VideoConverterGUI:
         self.status_label.configure(text=f"Batch preset: {os.path.basename(path)}")
 
     def start_batch_thread(self):
+        if self.export_format.get() == "Transparent PNG (original)":
+            messagebox.showinfo("Transparent export", "Export each source with its own saved and tracked selection.")
+            return
         if not self.batch_items:
             messagebox.showwarning("Batch", "No videos in batch queue.")
             return
@@ -5568,16 +5656,28 @@ class VideoConverterGUI:
             }
         except Exception:
             state['preview'] = {'fps': 12, 'scale': 100}
-        state['project_version'] = 1
+        state['smart_cutout'] = self.cutout_session.state() if self.cutout_session else None
+        state['project_version'] = 2
         return state
 
     def _apply_project_state(self, data):
+        if getattr(self, "_cutout_export_busy", False):
+            raise ValueError("Stop or finish the current export before loading a project")
         try:
             video_path = data.get('video_path')
             if video_path and os.path.exists(video_path):
                 self._load_video_path(video_path)
         except Exception:
             pass
+        if self.cutout_session:
+            self.cutout_session.close()
+            self.cutout_session = None
+        if data.get('smart_cutout') and self.video_path:
+            try:
+                self.cutout_session = CutoutSession(self.video_path, data['smart_cutout'])
+            except Exception as exc:
+                self.roi_mode.set('None')
+                self.status_label.configure(text=f'Saved cutout rejected: {exc}')
         try:
             style = data.get('style')
             if style and style in AVAILABLE_STYLES:
@@ -5734,6 +5834,9 @@ class VideoConverterGUI:
 
 
     def new_project(self):
+        if getattr(self, "_cutout_export_busy", False):
+            messagebox.showinfo("Export running", "Stop or finish the current export first.")
+            return
         try:
             if getattr(self, "project_dirty", False):
                 proceed = messagebox.askyesno("New Project", "You have unsaved changes. Start a new project anyway?")
@@ -5767,6 +5870,9 @@ class VideoConverterGUI:
             self.status_label.configure(text=f"New project error: {e}")
 
     def clear_project(self, confirm=True):
+        if getattr(self, "_cutout_export_busy", False):
+            messagebox.showinfo("Export running", "Stop or finish the current export first.")
+            return
         if confirm:
             try:
                 if not messagebox.askyesno("Clear Project", "Are you sure you want to clear the current project?"):

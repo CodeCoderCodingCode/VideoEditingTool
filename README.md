@@ -120,3 +120,9 @@ python main.py
 - Some effects require assets (Face Overlay → PNG overlays, Style Transfer → template image).
 - Drop additional picture themes into `assets/` or `themes/` using the pattern `theme_<name>_background.(png/jpg/jpeg/bmp/gif)`; they appear automatically in the theme selector.
 - Built-in animated themes: Space (nebula sweep), Breathing Gradient, Hue Drift, Noise Overlay—adjust speed via Theme slider.
+
+## Local smart cutout and tracking
+
+Select an object, body part or eye at any source frame with a box and positive/negative clicks or brush corrections. Save mask keyframes, propagate in both directions, inspect explicit tracking losses and export a transparent PNG sequence through **Convert Video → Transparent PNG (original)**.
+
+Read [the workflow, limitations and verification](docs/SMART_CUTOUT.md) before using this conservative CPU implementation. General real-eye/animal quality is still an open acceptance gate; the included synthetic scores are not a production-accuracy claim.

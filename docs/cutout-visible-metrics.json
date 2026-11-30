@@ -1,0 +1,206 @@
+[
+  {
+    "case": "object",
+    "hard": false,
+    "method": "baseline-static",
+    "visible_iou": 0.3820581486328764,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "object",
+    "hard": false,
+    "method": "automatic",
+    "visible_iou": 0.9930427665234295,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "object",
+    "hard": true,
+    "method": "baseline-static",
+    "visible_iou": 0.20902448486474035,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 3,
+    "false_pixels_on_absent": 3234
+  },
+  {
+    "case": "object",
+    "hard": true,
+    "method": "automatic",
+    "visible_iou": 0.5298956414978515,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "bodypart",
+    "hard": false,
+    "method": "baseline-static",
+    "visible_iou": 0.2596102372288041,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "bodypart",
+    "hard": false,
+    "method": "automatic",
+    "visible_iou": 0.9978981206726014,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "bodypart",
+    "hard": true,
+    "method": "baseline-static",
+    "visible_iou": 0.14913975999252366,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 3,
+    "false_pixels_on_absent": 4035
+  },
+  {
+    "case": "bodypart",
+    "hard": true,
+    "method": "automatic",
+    "visible_iou": 0.5322947576656776,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "eye",
+    "hard": false,
+    "method": "baseline-static",
+    "visible_iou": 0.4525928589490613,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0,
+    "eye_component_coverage": {
+      "sclera": 0.5478873239436619,
+      "iris": 0.653322440087146,
+      "pupil": 0.699546485260771
+    },
+    "skin_or_eyelid_leakage_of_prediction": 0.4220606899734625,
+    "partial_blink": "unavailable: fixture has open/fully closed only"
+  },
+  {
+    "case": "eye",
+    "hard": false,
+    "method": "automatic",
+    "visible_iou": 1.0,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0,
+    "eye_component_coverage": {
+      "sclera": 1.0,
+      "iris": 1.0,
+      "pupil": 1.0
+    },
+    "skin_or_eyelid_leakage_of_prediction": 0.0,
+    "partial_blink": "unavailable: fixture has open/fully closed only"
+  },
+  {
+    "case": "eye",
+    "hard": true,
+    "method": "baseline-static",
+    "visible_iou": 0.468359932594404,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 3,
+    "false_pixels_on_absent": 2889,
+    "eye_component_coverage": {
+      "sclera": 0.5672300469483568,
+      "iris": 0.6333333333333332,
+      "pupil": 0.6394557823129252
+    },
+    "skin_or_eyelid_leakage_of_prediction": 0.4150917272412599,
+    "partial_blink": "unavailable: fixture has open/fully closed only"
+  },
+  {
+    "case": "eye",
+    "hard": true,
+    "method": "automatic",
+    "visible_iou": 0.5333333333333333,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0,
+    "eye_component_coverage": {
+      "sclera": 0.5333333333333333,
+      "iris": 0.5333333333333333,
+      "pupil": 0.5333333333333333
+    },
+    "skin_or_eyelid_leakage_of_prediction": 0.0,
+    "partial_blink": "unavailable: fixture has open/fully closed only"
+  },
+  {
+    "case": "animal",
+    "hard": false,
+    "method": "baseline-static",
+    "visible_iou": 0.3662380278580485,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "animal",
+    "hard": false,
+    "method": "automatic",
+    "visible_iou": 0.9973064864331391,
+    "absent_frames": [],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  },
+  {
+    "case": "animal",
+    "hard": true,
+    "method": "baseline-static",
+    "visible_iou": 0.19858048578966261,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 3,
+    "false_pixels_on_absent": 4827
+  },
+  {
+    "case": "animal",
+    "hard": true,
+    "method": "automatic",
+    "visible_iou": 0.5314170403747845,
+    "absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "false_mask_frames_on_absent": 0,
+    "false_pixels_on_absent": 0
+  }
+]

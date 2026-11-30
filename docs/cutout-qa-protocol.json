@@ -1,0 +1,49 @@
+{
+  "baseline_commit": "0b4b90909fd329a70cbb6d565ed53627ca9ebdc1",
+  "implementation_hashes": {
+    "core/cutout.py": "b2818b05548d4f759f88ab910fd9a8b71d47806889278a8634d06fea78fb72b8",
+    "cutout_ui.py": "9aa425d7df6a619ff80b524fcf57f3b1b1628030214c276a910e3f25034c5485",
+    "gui.py": "bd0505dd469346326b4609a66249ab95922e481cba29e98b262f04aa25bb6c00",
+    "tests/cutout_fixtures.py": "37957ead8c602cccc359e97bf01b745b93e071b183f6172292e0bc93c1cd2592",
+    "tests/cutout_metrics.py": "04b2faa074ee1f6f6131ee951c87496db5dca6c095f6c0caee69a33122ccf816"
+  },
+  "synthetic": {
+    "frames": 18,
+    "width": 180,
+    "height": 120,
+    "fps": 12,
+    "cases": [
+      "object",
+      "bodypart",
+      "eye",
+      "animal"
+    ],
+    "hard_absent_frames": [
+      8,
+      9,
+      10
+    ],
+    "automatic_keys": [
+      0
+    ],
+    "assisted_keys": [
+      0,
+      12
+    ],
+    "mask_prompt": "identical ideal geometry annotation at frame 0, not automatic segmentation quality",
+    "baseline": "original GUI VideoMask method, constant first-frame mask"
+  },
+  "metrics": {
+    "boundary_tolerance_source_px": 2,
+    "empty_empty_iou": "reported separately; excluded from visible_iou",
+    "flicker": "mean absolute change in prediction-minus-annotation error per source pixel",
+    "acceptance": "engineering regression only; no acceptance threshold or claimed real-footage accuracy"
+  },
+  "holdout": {
+    "manual_annotations": "not supplied; no pixel IoU or semantic identity-switch rate will be invented",
+    "cheetah": "CC0 HAV0Xunderscore; source slowed to 23% real time, not real-speed validation",
+    "horses": "CC BY 3.0 Field of Dreams; general real-time motion/overlap requires annotation"
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "processor": ""
+}

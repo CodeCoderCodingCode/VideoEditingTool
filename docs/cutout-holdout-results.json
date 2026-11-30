@@ -1,0 +1,117 @@
+[
+  {
+    "name": "cheetah",
+    "start_seconds": 40,
+    "frames": 16,
+    "box": [
+      52,
+      92,
+      599,
+      343
+    ],
+    "positive": [
+      [
+        240,
+        170,
+        6,
+        true
+      ],
+      [
+        490,
+        202,
+        3,
+        true
+      ]
+    ],
+    "negative": [
+      [
+        20,
+        20,
+        6,
+        false
+      ]
+    ],
+    "credit": "HAV0Xunderscore \u00b7 CC0 \u00b7 source slowed to 23% real time",
+    "resolution": [
+      640,
+      360
+    ],
+    "source_fps": 30.0,
+    "prepared_clip_fps": 12,
+    "initial_segmentation_seconds": 2.3920489130250644,
+    "tracking_seconds": 7.3035718880128115,
+    "lost_frames": [],
+    "fixed_input_corrections": 0,
+    "initial_positive_marks": 2,
+    "initial_negative_marks": 1,
+    "human_correction_time": null,
+    "visible_iou": null,
+    "boundary_f": null,
+    "semantic_identity_switches": null,
+    "true_reacquisition_delay": null,
+    "annotation_gap": "No independently annotated real masks or identity events supplied; do not interpret losses as measured errors",
+    "figure": "docs/cheetah-alpha-comparison.jpg",
+    "note": "Processing uses all 16 consecutive decoded source frames; prepared clip fps metadata does not change displacement/frame"
+  },
+  {
+    "name": "horses",
+    "start_seconds": 50,
+    "frames": 16,
+    "box": [
+      137,
+      76,
+      241,
+      189
+    ],
+    "positive": [
+      [
+        190,
+        124,
+        3,
+        true
+      ]
+    ],
+    "negative": [
+      [
+        120,
+        120,
+        4,
+        false
+      ]
+    ],
+    "credit": "Field of Dreams \u00b7 CC BY 3.0 \u00b7 resized/overlaid QA frames",
+    "resolution": [
+      640,
+      360
+    ],
+    "source_fps": 29.97002997002997,
+    "prepared_clip_fps": 12,
+    "initial_segmentation_seconds": 0.15241388700087555,
+    "tracking_seconds": 2.156775571987964,
+    "lost_frames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fixed_input_corrections": 0,
+    "initial_positive_marks": 1,
+    "initial_negative_marks": 1,
+    "human_correction_time": null,
+    "visible_iou": null,
+    "boundary_f": null,
+    "semantic_identity_switches": null,
+    "true_reacquisition_delay": null,
+    "annotation_gap": "No independently annotated real masks or identity events supplied; do not interpret losses as measured errors",
+    "figure": "docs/horses-alpha-comparison.jpg",
+    "note": "Processing uses all 16 consecutive decoded source frames; prepared clip fps metadata does not change displacement/frame"
+  }
+]

@@ -1,0 +1,1 @@
+{"source_commit":"0b4b90909fd329a70cbb6d565ed53627ca9ebdc1","entry":"VideoConverterGUI constructor, real Tk root update, isolated empty app data","result":"pass","display":"Cloud Xvfb 1600x1000","limitations":"No source real-world videos supplied; baseline has no smart tracking or alpha export"}
